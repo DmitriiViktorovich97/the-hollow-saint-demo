@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100e10">
+  <title>The Hollow Saint — Balance Lab</title>
+  <script type="module" crossorigin src="./assets/balance-DpdmwH1v.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/MapSystem-ClFv3-on.js">
+  <link rel="stylesheet" crossorigin href="./assets/balance-DMlXDoP0.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div>
+        <div class="eyebrow">The Hollow Saint · Internal tool</div>
+        <h1>ЛАБОРАТОРИЯ БАЛАНСА</h1>
+        <p>Два режима проверки баланса: отдельные бои и полные прохождения кампании. Используются реальные боевые системы и генерация карты; игровые сохранения не затрагиваются.</p>
+      </div>
+      <a class="back" href="./">← Вернуться в игру</a>
+    </header>
+
+    <section class="panel">
+      <h2>Параметры тестирования</h2>
+      <form id="sim-form">
+        <div class="form-grid">
+          <div class="field"><label for="battles">Количество боёв</label><input id="battles" name="battles" type="number" min="1" max="10000" value="1000"><small>До 10 000 симуляций за запуск.</small></div>
+          <div class="field"><label for="seed">Начальный seed</label><input id="seed" name="seed" type="number" value="123456"><small>Одинаковые параметры и seed дают воспроизводимую серию.</small></div>
+          <div class="field"><label for="act">Акт</label><select id="act" name="act"><option value="-1">Все акты по очереди</option><option value="0">Акт I — Заражённые земли</option><option value="1">Акт II — Чёрный собор</option><option value="2">Акт III — Чрево святого</option></select></div>
+          <div class="field"><label for="encounter">Тип встречи</label><select id="encounter" name="encounter"><option value="battle">Обычный бой</option><option value="elite">Элита</option><option value="boss">Босс акта</option></select></div>
+          <div class="field"><label for="ngPlus">Уровень NG+</label><select id="ngPlus" name="ngPlus"><option value="-1">Все уровни: 0 / 1 / 3 / 5 / 10</option><option value="0">Обычная игра</option><option value="1">NG+1</option><option value="3">NG+3</option><option value="5">NG+5</option><option value="10">NG+10</option></select></div>
+          <div class="field"><label for="agent">Поведение игрока</label><select id="agent" name="agent"><option value="optimizer">Оптимизатор — выбирает выгодные действия</option><option value="novice">Новичок — простые приоритеты и ошибки</option><option value="random">Случайные допустимые решения</option></select></div>
+          <div class="field"><label for="party">Состав отряда</label><select id="party" name="party"><option value="full">Полный отряд из четырёх героев</option><option value="no-executioner">Без Палача</option><option value="no-doctor">Без Доктора</option><option value="no-prayer">Без Паломницы</option><option value="no-occultist">Без Оккультиста</option><option value="executioner">Только Палач (диагностика)</option><option value="doctor">Только Доктор (диагностика)</option><option value="prayer">Только Паломница (диагностика)</option><option value="occultist">Только Оккультист (диагностика)</option></select></div>
+          <div class="field"><label for="deck">Колода</label><select id="deck" name="deck"><option value="starter">Стартовая колода</option><option value="full-pool">Все карты — стресс-тест пула</option></select><small>Полный пул не имитирует легальную собранную колоду; он нужен для сравнения карт.</small></div>
+          <div class="field"><label for="relics">Реликвии</label><select id="relics" name="relics"><option value="none">Без реликвий</option><option value="all">Все реликвии сразу — стресс-тест</option></select></div>
+        </div>
+        <div class="field"><label for="campaign-runs">Полных прохождений</label><input id="campaign-runs" type="number" min="1" max="3000" value="500"><small>Полные забеги всегда начинаются с акта I. Настройки «Акт» и «Тип встречи» здесь не используются.</small></div>
+        <div class="field"><label for="diagnostic-battles">Изолированных боёв на сценарий</label><input id="diagnostic-battles" type="number" min="10" max="500" value="100"><small>Фиксированные одиночные враги, опасные сочетания и боссы актов II–III.</small></div>
+        <label class="campaign-toggle"><input id="campaign-revive" type="checkbox"> Учитывать одно рекламное воскрешение за забег</label>
+        <div class="actions">
+          <button class="button" id="run-simulation" type="submit">Запустить симуляцию боёв</button>
+          <button class="button" id="run-campaign" type="button">Запустить прохождения</button>
+          <button class="button" id="run-diagnostics" type="button">Изолированные тесты врагов</button>
+          <button class="button secondary" id="cancel-simulation" type="button" disabled>Остановить</button>
+          <button class="button secondary" id="export-json" type="button">Экспорт JSON</button>
+          <button class="button secondary" id="export-csv" type="button">Экспорт CSV</button>
+        </div>
+        <div class="progress-area">
+          <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+          <div class="progress-meta"><span id="progress-text">0 / 0</span><span id="status-text">Ожидание запуска</span></div>
+          <div class="status" id="status-text-live"></div>
+        </div>
+      </form>
+    </section>
+
+    <div class="section-title">Результаты серии</div>
+    <section id="results" class="panel"><p class="footnote">Выбери режим боёв для диагностики отдельных встреч или режим прохождений, чтобы проверить, сколько отрядов добирается до третьего босса.</p></section>
+
+    <section class="panel">
+      <h2>Как читать результаты</h2>
+      <p class="footnote"><b>Победы</b> — доля выигранных встреч, а не процент прохождения всей кампании. <b>Выживаемость героя</b> — доля боёв, в которых герой не погиб. <b>Урон карты</b> — урон, зарегистрированный во время её розыгрыша; периодический урон от статусов учитывается отдельно от конкретной карты. <b>Полный пул карт</b> и <b>все реликвии</b> являются искусственными стресс-тестами, а не обычной сборкой игрока.</p>
+      <p class="footnote">Симулятор использует настоящие боевые системы, генерацию встреч, героев, карты и формулу NG+. Стратегии агентов являются алгоритмами, а не обученными нейросетями. Кампания проходит настоящие маршруты и сохраняет HP, рассудок, колоду, реликвии, золото и сюжетные флаги между боями. Награды, отдых, сокровища и переходы между актами сверяются с игровыми правилами; магазины и выборы событий моделируются упрощённой стратегией агента. Рекламное событие торговца судьбами не воспроизводится. Подробный журнал узлов и боёв сохраняется в JSON-отчёте. Рекламное воскрешение выключено по умолчанию.</p>
+      <p class="footnote"><b>Важно:</b> отчёты, созданные до исправления сохранения состояний противников и времени сброса блока, не являются корректной базовой линией. После обновления ветки кампании нужно прогнать заново. Старые JSON сохраняются для истории, но их результаты нельзя напрямую сравнивать с новой боевой логикой.</p>
+      <p class="footnote"><b>Новая диагностика:</b> отчёты показывают потери по типам встреч, опасные сочетания врагов, частоту применения их намерений, нанесённый урон HP и потерю рассудка. В журнале кампании также сохраняются характеристики героев и врагов на момент встречи.</p>
+      <p class="footnote"><b>Модель NG+:</b> здоровье героев растёт на 6% за уровень геометрически, основной атрибут — на 5%, остальные атрибуты — на 2,5%. Здоровье обычных врагов растёт на 6%, элит — на 8%, боссов — на 9%; урон их атак — на 3% для обычных врагов и на 4% для элит и боссов. Атрибуты врагов растут на 2%. С NG+3 элиты получают дополнительный блок, с NG+5 боссы начинают бой с блоком; с NG+4 восстановление HP между актами снижается с 25% до 20%. Все множители применяются к базовым значениям соответствующего персонажа.</p>
+      <p class="footnote">В режиме чередования уровней каждый забег записывает собственное поле <code>ngPlus</code>; сводка побед над боссами разделяется по уровню NG+, а не смешивает все прохождения в одну группу.</p>
+    </section>
+  </main>
+</body>
+</html>
