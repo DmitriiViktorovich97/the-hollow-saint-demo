@@ -1,0 +1,23 @@
+{
+  "advertisement": {
+    "minimumDelayBetweenInterstitial": 60,
+    "interstitial": {
+      "disable": false,
+      "placementFallback": "act_transition",
+      "placements": [
+        {
+          "id": "act_transition"
+        }
+      ]
+    },
+    "rewarded": {
+      "disable": false,
+      "placementFallback": "run_reward",
+      "placements": [
+        {
+          "id": "run_reward"
+        }
+      ]
+    }
+  }
+}
